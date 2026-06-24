@@ -52,10 +52,16 @@ kagglehub>=0.3.0
 
 # --- Vehicle ANPR (YOLO detection + EasyOCR for license plates + OpenCV) ---
 # ultralytics provides YOLO model, easyocr handles Indian plate OCR,
-# opencv-python for frame processing.
+# opencv-python-headless for frame processing.
+# NOTE: use the *headless* OpenCV build on servers/containers. The regular
+# opencv-python links against X11/GL libs (libGL.so.1, libxcb.so.1, ...) that
+# are absent on slim images, which makes `import cv2` fail at runtime. The
+# headless build has no GUI deps and is what easyocr depends on too.
+# ultralytics still declares a dependency on opencv-python, so the Dockerfiles
+# uninstall it and force-reinstall the headless build after pip install.
 ultralytics>=8.0.0
 easyocr>=1.7.0
-opencv-python>=4.9.0
+opencv-python-headless>=4.9.0
 
 # --- Live ANPR camera streaming (Overview tab) ---
 # streamlit-webrtc streams the webcam over WebRTC; av (PyAV) decodes frames.
