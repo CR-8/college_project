@@ -1,0 +1,42 @@
+# =============================================================================
+# CityVehicle — System B (Vehicle Registration & Intelligence Platform)
+# =============================================================================
+# Secrets are NOT stored here. The Airtable Personal Access Token is read from the
+# AIRTABLE_API_KEY environment variable (a local .env is auto-loaded). Create a PAT
+# at https://airtable.com/create/tokens with scopes:
+#   data.records:read  data.records:write(optional)  schema.bases:read(optional)
+# and access to base appFMmuPOa5LqFsD0.
+
+app_name: "CityVehicle — System B"
+city_default: "Bengaluru"
+
+# --- Airtable operational data store -----------------------------------------
+airtable:
+  base_id: "appFMmuPOa5LqFsD0"          # from your form embed URLs
+  api_url: "https://api.airtable.com/v0"
+  timeout_s: 15
+  page_size: 100
+  # Logical key -> Airtable table name. Edit the right-hand names to match your base.
+  tables:
+    vehicles: "Vehicles"
+    service_history: "Service History"
+    usage_logs: "Vehicle Usage Logs"
+
+# --- Public Airtable form embeds (rendered on the Forms page) -----------------
+forms:
+  vehicle_registration: "https://airtable.com/embed/appFMmuPOa5LqFsD0/pagKBdOiE2d0IByJ6/form"
+  vehicle_usage_log:    "https://airtable.com/embed/appFMmuPOa5LqFsD0/pagzGyrSgmH8od3SS/form"
+
+# --- Trained ML artifacts (regenerate via scripts/train_models_b.py) ----------
+models:
+  maintenance_cost_path: "models/maintenance_cost_model.joblib"
+  vehicle_health_path:   "models/vehicle_health_model.joblib"
+  metadata_path:         "models/system_b_model_metadata.json"
+
+# --- Business rules (derived metrics, health, compliance alerts) --------------
+thresholds:
+  service_overdue_ratio: 1.0     # days_since_service / service_frequency_days >= this -> due
+  critical_overdue_ratio: 1.5    # ... >= this -> critical
+  compliance_warn_days: 30       # remaining compliance days < this -> alert
+  high_odometer_km: 150000
+  old_vehicle_years: 15

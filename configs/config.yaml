@@ -1,0 +1,320 @@
+# CityTwin — System A configuration.
+#
+# COORDINATE NOTE: center/start/end below are derived from well-known public
+# Bengaluru landmark locations. They are reasonable defaults but SHOULD BE
+# VERIFIED against the actual corridor you want to model (especially the
+# start/end pairs Mappls route_eta uses to compute live travel time, and the
+# free_flow baselines). Replace as needed — do not assume sub-100m accuracy.
+
+city:
+  name: Bengaluru
+  center: { lat: 12.9716, lon: 77.5946 }
+  # Bounding box used for the TomTom incidents feed (min/max lon/lat).
+  bbox: { min_lon: 77.45, min_lat: 12.80, max_lon: 77.78, max_lat: 13.10 }
+
+# Per-corridor definitions. capacity_vph = practical lane-group capacity used by
+# the BPR volume->congestion model. free_flow_speed_kmh = uncongested speed used
+# to derive a free-flow travel time when an API doesn't return one directly.
+corridors:
+  - id: orr_silkboard_marathahalli
+    name: "ORR: Silk Board -> Marathahalli"
+    center: { lat: 12.9370, lon: 77.6620 }
+    start:  { lat: 12.9172, lon: 77.6238 }   # Silk Board junction
+    end:    { lat: 12.9568, lon: 77.7011 }   # Marathahalli
+    radius_m: 2200
+    length_km: 8.0
+    free_flow_speed_kmh: 38
+    capacity_vph: 7200
+
+  - id: orr_hebbal_krpuram
+    name: "ORR: Hebbal -> KR Puram"
+    center: { lat: 13.0200, lon: 77.6460 }
+    start:  { lat: 13.0358, lon: 77.5970 }   # Hebbal flyover
+    end:    { lat: 13.0076, lon: 77.6961 }   # KR Puram
+    radius_m: 2500
+    length_km: 12.0
+    free_flow_speed_kmh: 42
+    capacity_vph: 7200
+
+  - id: hosur_ecity_silkboard
+    name: "Hosur Rd: Electronic City -> Silk Board"
+    center: { lat: 12.8810, lon: 77.6420 }
+    start:  { lat: 12.8452, lon: 77.6602 }   # Electronic City
+    end:    { lat: 12.9172, lon: 77.6238 }   # Silk Board junction
+    radius_m: 2500
+    length_km: 11.0
+    free_flow_speed_kmh: 45
+    capacity_vph: 8000
+
+  - id: whitefield_marathahalli
+    name: "Whitefield (ITPL) -> Marathahalli"
+    center: { lat: 12.9700, lon: 77.7180 }
+    start:  { lat: 12.9850, lon: 77.7360 }   # ITPL / Whitefield
+    end:    { lat: 12.9568, lon: 77.7011 }   # Marathahalli
+    radius_m: 2000
+    length_km: 6.0
+    free_flow_speed_kmh: 35
+    capacity_vph: 6000
+
+  - id: mysore_road_kengeri_majestic
+    name: "Mysore Rd: Kengeri -> Majestic"
+    center: { lat: 12.9500, lon: 77.5200 }
+    start:  { lat: 12.9120, lon: 77.4830 }   # Kengeri
+    end:    { lat: 12.9770, lon: 77.5710 }   # Majestic (KBS)
+    radius_m: 3000
+    length_km: 12.0
+    free_flow_speed_kmh: 40
+    capacity_vph: 8000
+
+  - id: tumkur_road_yeshwanthpur
+    name: "Tumkur Rd: Yeshwanthpur -> Goraguntepalya"
+    center: { lat: 13.0200, lon: 77.5400 }
+    start:  { lat: 13.0230, lon: 77.5460 }   # Yeshwanthpur circle
+    end:    { lat: 13.0100, lon: 77.5200 }   # Goraguntepalya
+    radius_m: 2000
+    length_km: 4.5
+    free_flow_speed_kmh: 45
+    capacity_vph: 6500
+
+  - id: ballari_road_hebbal_mekhri
+    name: "Ballari Rd: Hebbal -> Mekhri Circle"
+    center: { lat: 13.0200, lon: 77.5980 }
+    start:  { lat: 13.0358, lon: 77.5970 }   # Hebbal flyover
+    end:    { lat: 13.0010, lon: 77.5980 }   # Mekhri Circle
+    radius_m: 2000
+    length_km: 5.0
+    free_flow_speed_kmh: 50
+    capacity_vph: 7500
+
+  - id: old_madras_road_krpuram_indiranagar
+    name: "Old Madras Rd: KR Puram -> Indiranagar"
+    center: { lat: 12.9900, lon: 77.6700 }
+    start:  { lat: 13.0076, lon: 77.6961 }   # KR Puram
+    end:    { lat: 12.9780, lon: 77.6410 }   # Indiranagar
+    radius_m: 2200
+    length_km: 7.0
+    free_flow_speed_kmh: 38
+    capacity_vph: 6000
+
+  - id: kanakapura_road_banashankari
+    name: "Kanakapura Rd: Banashankari -> RV Road"
+    center: { lat: 12.9100, lon: 77.5400 }
+    start:  { lat: 12.9230, lon: 77.5470 }   # Banashankari
+    end:    { lat: 12.8950, lon: 77.5300 }   # RV Road / Udaya Nagar
+    radius_m: 2000
+    length_km: 5.0
+    free_flow_speed_kmh: 35
+    capacity_vph: 5500
+
+  - id: airport_road_hebbal_yelahanka
+    name: "Airport Rd: Hebbal -> Yelahanka"
+    center: { lat: 13.0700, lon: 77.5970 }
+    start:  { lat: 13.0358, lon: 77.5970 }   # Hebbal
+    end:    { lat: 13.1000, lon: 77.5960 }   # Yelahanka
+    radius_m: 2500
+    length_km: 8.0
+    free_flow_speed_kmh: 55
+    capacity_vph: 8000
+
+  - id: bannerghatta_road_jayadeva
+    name: "Bannerghatta Rd: Jayadeva -> Bannerghatta"
+    center: { lat: 12.9000, lon: 77.5950 }
+    start:  { lat: 12.9160, lon: 77.5900 }   # Jayadeva junction
+    end:    { lat: 12.8850, lon: 77.5970 }   # Bannerghatta (Gottigere)
+    radius_m: 2200
+    length_km: 6.0
+    free_flow_speed_kmh: 37
+    capacity_vph: 5500
+
+  - id: mg_road_brigade
+    name: "MG Road: Brigade Rd -> Trinity"
+    center: { lat: 12.9730, lon: 77.6070 }
+    start:  { lat: 12.9670, lon: 77.6010 }   # Brigade Road junction
+    end:    { lat: 12.9850, lon: 77.6150 }   # Trinity circle
+    radius_m: 1500
+    length_km: 3.0
+    free_flow_speed_kmh: 30
+    capacity_vph: 4500
+
+  - id: double_road_shantinagar
+    name: "Double Rd: Shantinagar -> Lalbagh"
+    center: { lat: 12.9450, lon: 77.6000 }
+    start:  { lat: 12.9500, lon: 77.5960 }   # Shantinagar
+    end:    { lat: 12.9400, lon: 77.6020 }   # Lalbagh West Gate
+    radius_m: 1500
+    length_km: 2.5
+    free_flow_speed_kmh: 30
+    capacity_vph: 4000
+
+  - id: magadi_road_prasanna
+    name: "Magadi Rd: Magadi Rd -> Prasanna Theater"
+    center: { lat: 12.9700, lon: 77.5400 }
+    start:  { lat: 12.9750, lon: 77.5450 }   # Magadi Road junction
+    end:    { lat: 12.9650, lon: 77.5300 }   # Prasanna Theater (Rajajinagar)
+    radius_m: 1800
+    length_km: 3.5
+    free_flow_speed_kmh: 32
+    capacity_vph: 5000
+
+  - id: orr_bellandur_marathahalli
+    name: "ORR: Bellandur -> Marathahalli"
+    center: { lat: 12.9450, lon: 77.6900 }
+    start:  { lat: 12.9255, lon: 77.6780 }   # Bellandur
+    end:    { lat: 12.9568, lon: 77.7011 }   # Marathahalli
+    radius_m: 2200
+    length_km: 5.0
+    free_flow_speed_kmh: 38
+    capacity_vph: 7200
+
+  - id: sarjapur_road_iblur_sarjapur
+    name: "Sarjapur Rd: Iblur -> Sarjapur"
+    center: { lat: 12.9150, lon: 77.6900 }
+    start:  { lat: 12.9180, lon: 77.6650 }   # Iblur junction
+    end:    { lat: 12.8600, lon: 77.7800 }   # Sarjapur
+    radius_m: 3000
+    length_km: 12.0
+    free_flow_speed_kmh: 40
+    capacity_vph: 6000
+
+  - id: hennur_road_kalyannagar
+    name: "Hennur Rd: Hennur -> Kalyan Nagar"
+    center: { lat: 13.0300, lon: 77.6420 }
+    start:  { lat: 13.0420, lon: 77.6430 }   # Hennur
+    end:    { lat: 13.0240, lon: 77.6410 }   # Kalyan Nagar
+    radius_m: 1800
+    length_km: 4.0
+    free_flow_speed_kmh: 35
+    capacity_vph: 5000
+
+  - id: btm_layout_silkboard
+    name: "BTM Layout -> Silk Board"
+    center: { lat: 12.9170, lon: 77.6170 }
+    start:  { lat: 12.9166, lon: 77.6101 }   # BTM Layout
+    end:    { lat: 12.9172, lon: 77.6238 }   # Silk Board junction
+    radius_m: 1500
+    length_km: 3.0
+    free_flow_speed_kmh: 30
+    capacity_vph: 5500
+
+  - id: indiranagar_cmh_oldairport
+    name: "Indiranagar: CMH Rd -> Old Airport Rd"
+    center: { lat: 12.9750, lon: 77.6440 }
+    start:  { lat: 12.9784, lon: 77.6408 }   # CMH Road
+    end:    { lat: 12.9606, lon: 77.6470 }   # Old Airport Road
+    radius_m: 1800
+    length_km: 4.0
+    free_flow_speed_kmh: 32
+    capacity_vph: 5000
+
+  - id: jpnagar_banashankari
+    name: "JP Nagar -> Banashankari"
+    center: { lat: 12.9150, lon: 77.5800 }
+    start:  { lat: 12.9070, lon: 77.5850 }   # JP Nagar
+    end:    { lat: 12.9250, lon: 77.5470 }   # Banashankari
+    radius_m: 2200
+    length_km: 5.0
+    free_flow_speed_kmh: 33
+    capacity_vph: 5500
+
+  - id: ecity_phase1_phase2
+    name: "Electronic City: Phase 1 -> Phase 2"
+    center: { lat: 12.8450, lon: 77.6720 }
+    start:  { lat: 12.8450, lon: 77.6602 }   # Phase 1
+    end:    { lat: 12.8390, lon: 77.6840 }   # Phase 2
+    radius_m: 2000
+    length_km: 4.0
+    free_flow_speed_kmh: 40
+    capacity_vph: 6000
+
+  - id: whitefield_hopefarm_itpl
+    name: "Whitefield: Hope Farm -> ITPL"
+    center: { lat: 12.9890, lon: 77.7460 }
+    start:  { lat: 12.9920, lon: 77.7560 }   # Hope Farm
+    end:    { lat: 12.9850, lon: 77.7360 }   # ITPL
+    radius_m: 1800
+    length_km: 4.0
+    free_flow_speed_kmh: 30
+    capacity_vph: 5500
+
+  - id: yelahanka_jakkur
+    name: "Yelahanka -> Jakkur"
+    center: { lat: 13.0880, lon: 77.5995 }
+    start:  { lat: 13.1000, lon: 77.5960 }   # Yelahanka
+    end:    { lat: 13.0760, lon: 77.6030 }   # Jakkur
+    radius_m: 2200
+    length_km: 4.0
+    free_flow_speed_kmh: 50
+    capacity_vph: 6500
+
+  - id: marathahalli_sarjapur_orr
+    name: "ORR: Marathahalli -> Sarjapur Junction"
+    center: { lat: 12.9300, lon: 77.6900 }
+    start:  { lat: 12.9568, lon: 77.7011 }   # Marathahalli
+    end:    { lat: 12.9100, lon: 77.6800 }   # Sarjapur Road junction
+    radius_m: 2500
+    length_km: 7.0
+    free_flow_speed_kmh: 36
+    capacity_vph: 7000
+
+  - id: orr_krpuram_marathahalli
+    name: "ORR: KR Puram -> Marathahalli"
+    center: { lat: 12.9820, lon: 77.7000 }
+    start:  { lat: 13.0076, lon: 77.6961 }   # KR Puram
+    end:    { lat: 12.9568, lon: 77.7011 }   # Marathahalli
+    radius_m: 2500
+    length_km: 6.0
+    free_flow_speed_kmh: 38
+    capacity_vph: 7200
+
+# Trained-model artifact locations (produced by scripts/train_models.py).
+# If missing, agents fall back to deterministic heuristics (see README).
+models:
+  traffic_model_path:          models/traffic_xgb_model.joblib
+  traffic_preprocessing_path:  models/traffic_preprocessing.joblib
+  risk_model_path:             models/risk_rf_model.joblib
+  risk_preprocessing_path:     models/risk_preprocessing.joblib
+
+# Urban Mobility Index weights (must sum to 1.0).
+mobility:
+  weights:
+    congestion: 0.5
+    risk: 0.3
+    weather: 0.2
+
+# External endpoints (overridable for testing/mocking).
+endpoints:
+  open_meteo_current:   "https://api.open-meteo.com/v1/forecast"
+  open_meteo_archive:   "https://archive-api.open-meteo.com/v1/archive"
+  mappls_route_eta:     "https://route.mappls.com/route/direction/route_eta/driving"
+  tomtom_flow:          "https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/10/json"
+  tomtom_incidents:     "https://api.tomtom.com/traffic/services/5/incidentDetails"
+
+# Cache TTLs (seconds). "Real-time" here means TTL-cached polling, NOT streaming.
+cache:
+  weather_ttl_s: 1800   # 30 min — weather changes slowly
+  traffic_ttl_s: 90     # 90 s   — Mappls/TomTom live congestion
+  request_timeout_s: 10
+
+# Optional "Ask the Twin" chat panel. Provider-agnostic (OpenAI-compatible API):
+#   provider: openrouter | groq | openai | together | custom
+# The API key is read from a secret (never stored here):
+#   openrouter -> OPENROUTER_API_KEY   groq -> GROQ_API_KEY
+#   openai     -> OPENAI_API_KEY       together -> TOGETHER_API_KEY
+#   (a generic LLM_API_KEY is always accepted as a fallback)
+# For provider: custom, also set base_url below. Pick a model your provider serves.
+llm:
+  provider: openrouter
+  model: "openrouter/free"   # e.g. groq: "llama-3.3-70b-versatile"
+  base_url: null            # only used when provider == custom
+  temperature: 0.2
+  max_tokens: 1024
+  max_tool_steps: 4
+
+# Optional FastAPI backend mode. Set enabled: true to have the dashboard read
+# data from the CityTwin API instead of calling third-party APIs directly.
+# Requires the API server to be running (see docker-compose.yml).
+api:
+  enabled: false
+  base_url: "http://localhost:8000"
+  username: dashboard
+  password: dashboard

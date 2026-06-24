@@ -1,0 +1,23 @@
+# --- Secrets (never commit real keys) ---
+configs/secrets.toml
+.env
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# --- Trained model artifacts (regenerate via scripts/train_models.py) ---
+models/*.joblib
+models/*.json
+
+# --- Raw training data (download from Kaggle, see README) ---
+data/raw/*.csv
+
+# --- Caches / env ---
+.venv/
+venv/
+.streamlit/secrets.toml
