@@ -15,10 +15,18 @@ RUN pip install --no-cache-dir osmnx geopandas shapely 2>/dev/null || true
 
 COPY . .
 
-EXPOSE 8501
-EXPOSE 8000
+# Streamlit dashboard port. Render injects its own $PORT at runtime; this is the
+# local/default fallback. Shell-form CMD so $PORT expands.
+ENV PORT=6901
+EXPOSE 6901
 
-HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
+HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
+    CMD python -c "import os,urllib.request; urllib.request.urlopen('http://localhost:'+os.environ.get('PORT','6901')+'/_stcore/health')" || exit 1
 
-CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+CMD streamlit run app.py \
+    --server.port=$PORT \
+    --server.address=0.0.0.0 \
+    --server.headless=true \
+    --browser.gatherUsageStats=false \
+    --server.enableCORS=false \
+    --server.enableXsrfProtection=false

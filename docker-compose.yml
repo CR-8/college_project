@@ -6,7 +6,7 @@ services:
       context: .
       dockerfile: Dockerfile.api
     ports:
-      - "8000:8000"
+      - "6902:6902"
     env_file:
       - .env
     volumes:
@@ -14,7 +14,7 @@ services:
       - ./data:/app/data
       - ./configs:/app/configs
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:6902/health')"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -23,9 +23,14 @@ services:
   dashboard:
     build: .
     ports:
-      - "8501:8501"
+      - "6901:6901"
     env_file:
       - .env
+    environment:
+      # Reach the API over the compose network (service name, not localhost).
+      API_BASE_URL: "http://api:6902"
+      # Set to "true" to route the dashboard through the REST API.
+      API_ENABLED: "false"
     volumes:
       - ./models:/app/models
       - ./data:/app/data

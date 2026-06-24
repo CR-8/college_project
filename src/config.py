@@ -101,7 +101,7 @@ class ApiConfig(BaseModel):
     """Optional FastAPI backend settings for dashboard API mode."""
 
     enabled: bool = False
-    base_url: str = "http://localhost:8000"
+    base_url: str = "http://localhost:6902"
     username: str = "dashboard"
     password: str = "dashboard"
 
@@ -178,6 +178,13 @@ def load_config(path: str | Path = DEFAULT_CONFIG_PATH) -> AppConfig:
         weather=float(weights_raw.get("weather", 0.2)),
     )
 
+    # API backend config: YAML values, then env overrides (handy for containers).
+    api_raw: dict[str, Any] = dict(raw.get("api") or {})
+    if (env_base := os.environ.get("API_BASE_URL")):
+        api_raw["base_url"] = env_base
+    if (env_enabled := os.environ.get("API_ENABLED")) is not None:
+        api_raw["enabled"] = env_enabled.strip().lower() in {"1", "true", "yes", "on"}
+
     return AppConfig(
         city=CityConfig(**raw["city"]),
         corridors=[CorridorConfig(**c) for c in raw.get("corridors", [])],
@@ -186,7 +193,7 @@ def load_config(path: str | Path = DEFAULT_CONFIG_PATH) -> AppConfig:
         cache=CacheConfig(**raw.get("cache", {})),
         mobility_weights=weights,
         llm=LLMConfig(**(raw.get("llm") or {})),
-        api=ApiConfig(**(raw.get("api") or {})),
+        api=ApiConfig(**api_raw),
     )
 
 

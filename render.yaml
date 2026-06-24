@@ -1,0 +1,49 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+#
+# Deploys the CityTwin Streamlit dashboard as a single free web service.
+# The dashboard runs standalone (direct in-process calls), so the separate
+# FastAPI backend is NOT deployed here — that keeps us within the free tier's
+# 512 MB RAM and shared 750 instance-hours, and avoids cold-start chains.
+#
+# To deploy:
+#   1. Push this repo to GitHub/GitLab.
+#   2. Render Dashboard → New → Blueprint → pick this repo.
+#   3. Fill in the secret env vars when prompted (all optional — the app
+#      degrades gracefully without them).
+#
+# Heads-up on the free tier:
+#   • The service spins down after ~15 min idle and cold-starts (~50s) on the
+#     next request. Heavy imports (osmnx/geopandas/ML models) make the first
+#     boot slow.
+#   • 512 MB RAM is tight for this stack; if you hit OOM, trim the optional geo
+#     deps in the Dockerfile or move to a paid instance.
+
+services:
+  - type: web
+    name: citytwin-dashboard
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore          # closest free region to Bengaluru users
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /_stcore/health
+    envVars:
+      # Render injects $PORT; pin it so it matches the local default (6901).
+      - key: PORT
+        value: "6901"
+      # Dashboard uses direct in-process calls; no separate API service here.
+      - key: API_ENABLED
+        value: "false"
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      # --- Secrets (optional). sync:false → set these in the Render dashboard,
+      #     never committed to the repo. Remove any you don't use. ---
+      - key: MAPPLS_API_KEY
+        sync: false
+      - key: TOMTOM_API_KEY
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: AIRTABLE_API_KEY
+        sync: false

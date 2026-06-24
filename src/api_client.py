@@ -5,7 +5,7 @@ the REST API (recommended for production deployment).
 
 Usage:
     from src.api_client import APIClient
-    client = APIClient(base_url="http://localhost:8000")
+    client = APIClient(base_url="http://localhost:6902")
     client.authenticate("admin", "admin123")
     corridors = client.get_corridors()
 """
@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 class APIClient:
     """Lightweight client for the CityTwin REST API."""
 
-    def __init__(self, base_url: str = "http://localhost:8000", auth_token: str | None = None) -> None:
+    def __init__(self, base_url: str = "http://localhost:6902", auth_token: str | None = None) -> None:
         self._base_url = base_url.rstrip("/")
         self._token = auth_token
 
